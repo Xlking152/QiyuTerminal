@@ -1,0 +1,31 @@
+{
+  "name": "qq-ai-chatroom",
+  "version": "2.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Qiyu Terminal · local-first multi-assistant console and Qiyu Bridge",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/desktop/launch.mjs",
+    "desktop": "node src/desktop/launch.mjs",
+    "desktop:smoke": "node src/desktop/launch.mjs --smoke",
+    "doctor": "node src/main.mjs --doctor",
+    "test": "node --test",
+    "test:release": "node --test --test-skip-pattern=\"^(IPC/Bridge|Module 3:)\" test/hive-visibility.test.mjs test/local-work.test.mjs test/phase-c1-hive-work.test.mjs test/phase-c2-handoff-qq-task.test.mjs test/batch-probes.test.mjs test/rpg-ui-core.test.mjs test/desktop-ui-model.test.mjs test/task-record-ui-model.test.mjs test/desktop-task-ending-ui-model.test.mjs test/lounge-files.test.mjs test/lounge-profile.test.mjs test/lounge-stop.test.mjs test/lounge-message.test.mjs test/external-protocol.test.mjs test/rpgmap-mcp-bridge.test.mjs test/rpg-backend-integration.test.mjs test/native-drawing.test.mjs test/rpgmap-permissions.test.mjs",
+    "clean": "node src/desktop/launch.mjs",
+    "build:win": "node tools/build-win.mjs",
+    "verify:imports": "node tools/verify-imports.mjs --json",
+    "check:qq-codex": "node tools/check-qq-codex.mjs",
+    "test:qq": "node --test test/qq-matrix.test.mjs test/qq-lock.test.mjs test/qq-profile.test.mjs test/qq-runtime.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0",
+    "three": "0.187.0"
+  }
+}

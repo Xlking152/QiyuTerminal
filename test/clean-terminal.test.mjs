@@ -1,0 +1,61 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {once} from 'node:events';
+import {spawn} from 'node:child_process';
+import {Host} from '../src/extension-host.mjs';
+import {AgentRegistry,AgentAdapters} from '../src/agent-registry.mjs';
+import {externalPackages} from '../src/external-packages.mjs';
+import {createLounge} from '../src/lounge.mjs';
+
+test('external websocket service and lifecycle',{timeout:12000},async t=>{
+ const host=new Host(), agents=new AgentRegistry({host,adapters:new AgentAdapters()});
+ const svc=externalPackages(host,agents);
+ const child=spawn(process.execPath,['examples/echo.mjs'],{windowsHide:true,stdio:['ignore','pipe','pipe']});
+ t.after(async()=>{await svc.close();child.kill();host.db.close()});
+ await once(child.stdout,'data');
+ const manifest=JSON.parse(readFileSync('examples/echo.qiyuext'));
+ const call=(operation,args={})=>svc.manage({operation,...args});
+ await assert.rejects(call('install',{manifest:{...manifest,endpoint:'ws://example.com:80/'}}));
+ await call('install',{manifest});
+ const [{id,digest}]=await call('list');
+ const opt={id,digest,tool:'echo',input:{nonce:crypto.randomUUID()}};
+ await assert.rejects(call('call',opt));
+ await assert.rejects(call('enable',{id,digest:'old'}));
+ await call('enable',opt);
+ assert.deepEqual(await call('call',opt),opt.input);
+ assert.equal((await call('list'))[0].event.ref,'echo.received');
+ await call('disable',opt);
+ await assert.rejects(call('call',opt));
+ await call('install',{manifest:{...manifest,version:'1.1.0'}});
+ await assert.rejects(call('enable',opt));
+ await call('uninstall',(await call('list'))[0]);
+ assert.deepEqual(await call('list'),[]);
+});
+test('isolated local conversations with explicit targets',async t=>{
+ const host=new Host(),adapters=new AgentAdapters();
+ t.after(()=>host.db.close());
+ const agents=new AgentRegistry({host,adapters}), lounge=createLounge(host,agents);
+ const prompts=[],systems=[];
+ adapters.register({id:'test.agent',host:1,label:'test',protocol:'managed',capabilities:['probe','text'],create:()=>({probe:()=>({ok:true,capabilities:['text']})}),invoke:(_,r)=>{prompts.push(r.payload.text);systems.push(r.payload.system||'');return {text:'test'}}});
+ const ids=[];
+ for(let i=0;i<3;i++){
+  const p=await agents.manage({operation:'create',adapterId:'test.agent'});
+  const a=await agents.manage({operation:'enable',id:p.id,revision:p.revision});
+  await agents.manage({operation:'probe',id:p.id,revision:a.revision});
+  ids.push(a.id);
+ }
+ const priv=await lounge({operation:'create',title:'private',members:[ids[0]]});
+ await assert.rejects(lounge({operation:'send',id:priv,target:ids[1],text:'x'}));
+ const message='private-token 亲爱的、主人、你，都可以。';
+ await lounge({operation:'send',id:priv,text:message});
+ assert.ok(prompts[0].includes(message));
+ assert.doesNotMatch(prompts[0],/主仆式|省略称呼/);
+ assert.equal((await lounge({operation:'history',id:priv}))[0].body,message);
+ const pub=await lounge({operation:'create',title:'public',members:ids});
+ await lounge({operation:'send',id:pub,text:'hello'});
+ assert.equal(prompts.length,4);
+ assert.ok(prompts.slice(1).every(x=>!x.includes('private-token')));
+ assert.ok(systems.slice(1).every(x=>x.includes('[SILENT]')));
+ assert.equal((await lounge({operation:'history',id:priv})).length,2);
+});

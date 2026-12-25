@@ -1,0 +1,11 @@
+{
+  "id": "local.demo.connector",
+  "type": "Connector",
+  "entry": "managed",
+  "version": "1.0.0",
+  "host": 1,
+  "dependencies": [],
+  "permissions": [],
+  "capabilities": [],
+  "slots": []
+}

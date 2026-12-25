@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "id": "example.echo",
+  "name": "Echo",
+  "host": "^2.0.0",
+  "type": "Capability",
+  "version": "1.0.0",
+  "endpoint": "ws://127.0.0.1:38472/echo",
+  "permissions": [
+    "network.loopback"
+  ],
+  "slots": [
+    "detail"
+  ],
+  "dependencies": [],
+  "capabilities": [
+    "echo"
+  ]
+}

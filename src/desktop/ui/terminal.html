@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>栖羽终端 2.1.1</title><link rel="stylesheet" href="terminal.css">
+<link rel="stylesheet" href="terminal-skin.css"><link rel="stylesheet" href="hive-panel.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbolBank" width="0" height="0" aria-hidden="true">
+<symbol id="bridgeLandscape" viewBox="0 0 478 152" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="qy-sky" x1="0" y1=".45" x2="1" y2=".35">
+          <stop stop-color="var(--sky)" stop-opacity="0"/>
+          <stop offset="1" stop-color="var(--haze)"/>
+        </linearGradient>
+        <linearGradient id="qy-sea" x2="0" y2="1">
+          <stop stop-color="var(--land)" stop-opacity=".75"/>
+          <stop offset="1" stop-color="var(--land)" stop-opacity=".18"/>
+        </linearGradient>
+        <linearGradient id="qy-fade">
+          <stop stop-color="var(--sky)"/>
+          <stop offset=".68" stop-color="var(--sky)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="qy-pier" x2="0" y2="1">
+          <stop stop-color="var(--bridge)"/>
+          <stop offset="1" stop-color="var(--bridge)" stop-opacity=".3"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#qy-sky)" d="M0 0h478v152H0z"/>
+      <g fill="var(--sun)">
+        <circle cx="367" cy="52" r="45" opacity=".18"/>
+        <circle cx="367" cy="52" r="32" opacity=".3"/>
+        <circle cx="367" cy="52" r="21"/>
+        <path d="M258 22h6m-3-3v6m153-4h5m-2.5-2.5v5M309 36h6m-3-3v6" stroke="var(--sun)" stroke-width="1.3"/>
+      </g>
+      <g fill="var(--land)">
+        <path opacity=".17" d="M100 86L168 61 184 64 232 41 240 43 267 38 302 57 318 55 350 71 393 52 402 54 436 35 465 47 478 42V130H100Z"/>
+        <path opacity=".23" d="M64 87L152 66 190 80 256 64 276 68 306 55 353 80 400 68 420 69 472 38 478 38V122H64Z"/>
+        <path opacity=".38" d="M0 125L99 100 156 69 198 93 214 90 249 99 269 90 298 94 314 86 332 89 370 80 398 84 425 68 461 62 478 55V128H0Z"/>
+      </g>
+      <path fill="url(#qy-sea)" d="M0 107H478V152H0z"/>
+      <g stroke="var(--sun)" stroke-width="1.5" stroke-linecap="round" opacity=".72">
+        <path d="M349 109h33m-18 5h28m-38 4h21m-43 7h47m-17 6h29m-103-14h40m-112 12h61m128-4h35"/>
+      </g>
+      <g stroke="var(--bridge)" stroke-linejoin="round">
+        <path d="M83 101C205 97 273 95 478 97" stroke-width="3"/>
+        <path d="M83 98C205 94 273 92 478 94" stroke-width=".7"/>
+        <path d="M253 115V53L257 53V115M401 111V38L406 38V111" stroke-width="2.8" fill="url(#qy-pier)"/>
+        <path d="M112 98Q225 97 255 54Q334 123 403 39Q431 73 478 83" stroke-width="1.6"/>
+        <path d="M115 101Q222 93 257 60Q330 123 405 46Q435 78 478 86" stroke-width=".8"/>
+        <path d="M180 93v5m16-8v8m13-13v12m13-17v17m13-24v24m10-34v34m23-32v32m13-24v24m13-19v19m13-14v14m13-12v11m13-11v11m13-13v13m13-18v18m13-26v26m13-36v36m10-48v48m22-43v44m13-33v33m13-26v26m13-20v20m13-16v16" stroke-width=".8" opacity=".85"/>
+      </g>
+      <path fill="var(--bridge)" opacity=".78" d="M435 128L404 122 399 119 406 114 425 108 434 105 446 100 460 93 478 81V152H240Z"/>
+      <path fill="var(--bridge)" opacity=".5" d="M41 124L122 97 169 94 210 103 247 119 259 120 292 129 200 152H0Z"/>
+      <path fill="var(--land)" opacity=".6" d="M0 104Q149 128 289 141Q352 143 478 125V152H0Z"/>
+      <g stroke="var(--bridge)" stroke-linecap="round" stroke-width="1.55">
+        <path d="M280 28q7 1 10 5q2-6 9-9m-36-9q5 0 8 3q1-4 6-6m27 35q4 0 6 3q2-4 6-5"/>
+      </g>
+      <path fill="url(#qy-fade)" d="M0 0h478v152H0z"/>
+    </symbol>
+<symbol id="libraryLandscape" viewBox="0 0 560 152" preserveAspectRatio="xMaxYMid meet" fill="none">
+ <path fill="url(#qy-sky)" opacity=".57" d="M0 0h560v152H0z"/>
+ <g fill="var(--haze)">
+  <path opacity=".48" d="M51 129V50h13v79m6 0V32h22v97m5 0V55h12v74m7 0V30h25v99m11-3V51h17v75m3 0V41h11v85M392 128V39h19v89m3 0V28h11v100m4 0V45h18v83m20 0V32h22v96m3 0V49h14v79m7 0V25h25v103"/>
+  <path d="M201 129V89a87 87 0 0 1 174 0v40z" opacity=".64"/>
+ </g>
+ <circle cx="318" cy="42" r="25" fill="var(--sun)" opacity=".27"/>
+ <circle cx="318" cy="42" r="17" fill="var(--sun)"/>
+ <path d="M201 83l32-26 26 16 25-12 16 12 41-20 34 26v48H201z" fill="var(--land)" opacity=".43"/>
+ <path d="M201 96l19-10 52 14 37-18 20 7 20-13 26 11v42H201z" fill="var(--bridge)" opacity=".32"/>
+ <g stroke="var(--bridge)" stroke-opacity=".64" stroke-linecap="round">
+  <path stroke-width="3" d="M201 130V90a87 87 0 0 1 174 0v40M288 4v106M202 78h171"/>
+  <path d="M193 130V90a95 95 0 0 1 190 0v40M252 10v92M324 10v92"/>
+  <path stroke-width="1.7" d="M225 43q6-1 10 4 2-6 8-6m14-11q6 0 8 3 2-5 7-5"/>
+ </g>
+ <path fill="var(--bridge)" opacity=".23" d="M27 124H560v28H0z"/>
+ <path fill="var(--bridge)" opacity=".19" d="M100 135q114-15 335 0-203 14-335 0"/>
+ <g fill="var(--bridge)">
+  <rect x="137" y="41" width="18" height="83" rx="3"/>
+  <rect x="157" y="53" width="16" height="71" rx="2" opacity=".8"/>
+  <rect x="119" y="63" width="16" height="61" rx="2" opacity=".64"/>
+  <rect x="175" y="61" width="14" height="66" rx="2" transform="rotate(-14 175 61)" opacity=".85"/>
+  <rect x="365" y="111" width="91" height="14" rx="3"/>
+  <rect x="374" y="99" width="74" height="11" rx="3" opacity=".78"/>
+ </g>
+ <g stroke="var(--sky)" stroke-width="2" opacity=".9">
+  <path d="M142 50h8m-8 4h8m-8 57h8m-8 4h8m12-51h7m-7 47h7m-45-35h6m52-3 7-2m-65 39h6"/>
+  <path stroke-width="6" d="M371 118h76m-66-13h65"/>
+ </g>
+ <path fill="var(--bridge)" d="M209 123l19-27 58 17 56-18 25 30-2 5q-41-2-73 8h-13q-31-10-68-9z"/>
+ <path fill="var(--sky)" stroke="var(--land)" d="M214 121l19-32q35-4 53 9 19-15 52-10l23 34q-39-3-75 11-32-14-72-12Z"/>
+ <path fill="var(--sun)" opacity=".86" d="M222 114l13-30q31-3 51 12 27-18 49-14l17 32q-32-6-66 16-28-20-64-16Z"/>
+ <g stroke="var(--land)" stroke-width="1.4" stroke-linecap="round">
+  <path d="M286 98v31m-49-38q20 0 38 9m-41-1q22-1 41 9m-45-2q24-1 39 7m28-12q13-9 33-11m-33 18q18-10 36-11m-35 18q16-8 38-10"/>
+ </g>
+ <path d="M319 109l8 21 3-4 6 1-10-20Z" fill="var(--land)"/>
+ <g fill="var(--bridge)">
+  <path d="M389 69h32l-3 23q-3 8-13 8-11 0-13-8z"/>
+  <path d="M400 71q-31-9-27-32 22 1 27 32m4 0q-16-44 11-54 6 23-11 54m3-1q13-35 37-29-2 19-37 29Z" opacity=".75"/>
+ </g>
+</symbol>
+<symbol id="mailLandscape" viewBox="0 0 580 152" preserveAspectRatio="xMaxYMid meet" fill="none">
+ <path fill="url(#qy-sky)" d="M0 0h580v152H0z"/>
+ <g fill="var(--sky)" opacity=".84">
+  <path d="M74 58q2-18 23-14 15-37 51-13 15 7 15 17 29-5 31 10Z"/>
+  <path d="M358 120q7-15 24-12 5-29 38-29 25 0 33 24 24-5 32 17Z"/>
+ </g>
+ <circle cx="451" cy="42" r="46" fill="var(--sun)" opacity=".21"/>
+ <circle cx="451" cy="42" r="29" fill="var(--sun)" opacity=".8"/>
+ <path stroke="var(--bridge)" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round" d="M18 107c99 36 170-19 147-42-28-28-52 36 20 46 34 5 79-4 103-28"/>
+ <g stroke="var(--bridge)" stroke-width="2" stroke-linejoin="round">
+  <path d="m230 68 154-49-106 96-5-33Z" fill="var(--sky)"/>
+  <path d="m273 82 111-63-91 69-15 27Z" fill="var(--land)"/>
+  <path d="m290 87 94-68-41 92Z" fill="var(--sun)"/>
+  <path d="m290 87 17 8-29 20Z" fill="var(--bridge)"/>
+ </g>
+ <g transform="translate(444 79) rotate(10)" stroke="var(--bridge)" stroke-width="2.5" stroke-linejoin="round">
+  <rect width="76" height="49" rx="6" fill="var(--sky)"/>
+  <path d="m2 3 36 27L74 3M2 47l28-23m44 23L46 24"/>
+ </g>
+ <path stroke="var(--bridge)" stroke-linecap="round" stroke-width="2" d="M211 22h10m-5-5v10m178 29h12m-6-6v12m-177 65h10m-5-5v10m287-90h8m-4-4v8"/>
+</symbol>
+<symbol id="extensionLandscape" viewBox="0 0 580 152" preserveAspectRatio="xMaxYMid meet" fill="none">
+ <defs>
+  <g id="pluginBlock">
+   <path fill="var(--land)" d="M-41 0v32L0 53l41-21V0Z"/>
+   <path fill="var(--bridge)" d="M41 0 0 21v32l41-21Z"/>
+   <path fill="var(--haze)" stroke="var(--sky)" stroke-width="2" d="M-41 0 0-21 41 0 0 21Z"/>
+   <path stroke="var(--sky)" stroke-width="1.6" d="M-41 16 0 37l41-21"/>
+   <path stroke="var(--sun)" stroke-width="3" stroke-linecap="round" d="m-32 13 6 3m-6 13 6 3"/>
+   <path stroke="var(--sky)" opacity=".64" stroke-width="2" d="m10 25 23-12m-23 27 23-12"/>
+  </g>
+ </defs>
+ <path fill="url(#qy-sky)" d="M0 0h580v152H0z"/>
+ <g stroke="var(--land)" stroke-width="2" stroke-linejoin="round">
+  <path opacity=".28" d="m56 83 117-60 167 85 132-67 112 58M101 112l82-42 195 100m-92-5 181-95 143 74M119 94l85 43 145-73 170 88"/>
+  <path stroke-dasharray="2 5" d="m92 129 120-60 89 46 146-73M165 151l150-76 110 57"/>
+  <path d="m144 85 49 25 102-52 86 44 86-44"/>
+ </g>
+ <g fill="var(--sun)" stroke="var(--land)" stroke-width="2">
+  <circle cx="144" cy="85" r="5"/><circle cx="381" cy="102" r="5"/><circle cx="467" cy="58" r="5"/>
+ </g>
+ <g transform="translate(193 81) scale(.77)">
+  <use href="#pluginBlock"/>
+  <path stroke="var(--bridge)" stroke-linecap="round" stroke-width="4" d="m-14-7 28 14m-28 0L14-7"/>
+ </g>
+ <g transform="translate(395 38) scale(.65)">
+  <use href="#pluginBlock"/>
+  <path stroke="var(--bridge)" stroke-width="4" d="M0-8 16 0 0 8-16 0Z"/>
+ </g>
+ <g transform="translate(294 53) scale(1.24)">
+  <ellipse cx="0" cy="44" rx="50" ry="15" fill="var(--land)" opacity=".18"/>
+  <use href="#pluginBlock"/>
+  <path fill="var(--bridge)" d="M0-10 9-5 0 0-9-5ZM-11-4l9 5-9 5-9-5ZM11-4l9 5-9 5-9-5ZM0 2l9 5-9 5-9-5Z"/>
+  <path fill="var(--sun)" stroke="var(--land)" d="M0-17 9-12 0-7-9-12Z"/>
+ </g>
+ <path stroke="var(--bridge)" stroke-linecap="round" stroke-width="2" d="M134 48h10m-5-5v10m85-30h12m-6-6v12m106 102h10m-5-5v10m81-58h8m-4-4v8"/>
+</symbol>
+<symbol id="starLandscape" viewBox="0 0 560 152" preserveAspectRatio="xMaxYMid meet" fill="none">
+ <path fill="url(#qy-sky)" opacity=".75" d="M0 0h560v152H0z"/>
+ <g stroke="var(--land)" opacity=".45">
+  <ellipse cx="327" cy="79" rx="205" ry="43" transform="rotate(-12 327 79)"/>
+  <ellipse cx="325" cy="77" rx="149" ry="55" transform="rotate(18 325 77)"/>
+  <ellipse cx="328" cy="75" rx="93" ry="66" transform="rotate(-26 328 75)"/>
+  <circle cx="328" cy="77" r="56"/><circle cx="328" cy="77" r="41"/>
+ </g>
+ <path stroke="var(--bridge)" stroke-width="1.6" stroke-opacity=".7" d="M67 88l136-36 51 43 74-18 67-52 17 79 92-40M203 52l125 25 84 27m-158-9 47 37 111-28"/>
+ <g fill="var(--bridge)" stroke="var(--sky)" stroke-width="2">
+  <circle cx="203" cy="52" r="8"/><circle cx="254" cy="95" r="6"/><circle cx="395" cy="25" r="5"/>
+  <circle cx="412" cy="104" r="9"/><circle cx="504" cy="64" r="4"/><circle cx="301" cy="132" r="4"/>
+ </g>
+ <circle cx="328" cy="77" r="29" fill="var(--sun)" opacity=".19"/>
+ <circle cx="328" cy="77" r="20" fill="var(--sun)" opacity=".44"/>
+ <path fill="var(--sun)" stroke="var(--bridge)" stroke-width="1.2" d="M328 57q0 20 20 20-20 0-20 20 0-20-20-20 20 0 20-20Z"/>
+ <path stroke="var(--bridge)" stroke-width="1.7" stroke-linecap="round" d="M242 27h10m-5-5v10m215 12h14m-7-7v14m-332 53h10m-5-5v10m321 14h10m-5-5v10"/>
+</symbol>
+</svg>
+<aside>
+ <strong>栖羽终端<small>QIYU　·　2.1.1</small></strong>
+ <nav aria-label="终端主导航"></nav>
+ <footer>连接本机 Bridge…</footer>
+</aside>
+<main>
+ <header><div id="crumb"></div><div id="workMonitor"></div></header>
+ <section></section>
+</main>
+<output hidden></output>
+<script type="module" src="terminal.mjs"></script></body></html>

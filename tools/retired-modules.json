@@ -1,0 +1,195 @@
+{
+  "resources/app/src/assistant-identity.mjs": [
+    "5b587c7b644b13a6b82d37581a715cac0ac316de247d35b043d3873e572bb751"
+  ],
+  "resources/app/src/role-avatars.mjs": [
+    "415dafb05f0881234f0a3a435b540ac19bebcf2424a201e5196c6c5e32a0b017"
+  ],
+  "resources/service/src/account-availability.mjs": [
+    "56ea1deafc14a4769a8517b0c948a94b3f77a33f8d84f34903e054b8ad0c5368"
+  ],
+  "resources/service/src/app-services.mjs": [
+    "effc707fb5e6f27ba48bbb8451d3c44d12b3f0f267fffd09e42f6a6e98f62c59"
+  ],
+  "resources/service/src/assistant-identity.mjs": [
+    "5b587c7b644b13a6b82d37581a715cac0ac316de247d35b043d3873e572bb751"
+  ],
+  "resources/service/src/bili-reader.mjs": [
+    "3733dd3c06c8523fd4ad86236a5429c65b435321adadfd1d6fc4648cdaca4655"
+  ],
+  "resources/service/src/codex-checkpoint.mjs": [
+    "b1f9623fc88fb3f6d4813369080dfe1572ceb4fcdbd2ff84e29beeafc11de90e"
+  ],
+  "resources/service/src/context-continuity.mjs": [
+    "40f6cfea1c8fa57dbceeeeeba554e7deb8ff60417bac4cc8b96eb9574b0b92cd"
+  ],
+  "resources/service/src/conversation-archive.mjs": [
+    "29239c9e75ccc4d2e710a18ad404934a3409dd97d025e439cde949260b323cc1"
+  ],
+  "resources/service/src/conversation-bindings.mjs": [
+    "0bb1b30887eac083ae9983ec9aa6234d13bcf536032bd1db6b982790bfac4337"
+  ],
+  "resources/service/src/image-files.mjs": [
+    "8de34cf557f55f5dc3f89804962707798ec67cfe2028c67d319e9623caec7123"
+  ],
+  "resources/service/src/lazy-media.mjs": [
+    "d404c9a85a2c9c716b008ff7b3f979d6fedf32c990c0c34beee2ab48a83e8a45"
+  ],
+  "resources/service/src/light-task.mjs": [
+    "3ab57b8cb01bb59bd25a3eeeff0011044cd563dfbb1ac54c6541fdcfb5021e25"
+  ],
+  "resources/service/src/live-restore.mjs": [
+    "9dd742e0b9a576195a3fd7812d3315ab07e717082e14a46ca6d533e1b9565b9f"
+  ],
+  "resources/service/src/media-previews.mjs": [
+    "4295c3e54d7a65a4f8e0b251f83d0f3d3438620843010e3305241d04d5f4f5b8"
+  ],
+  "resources/service/src/media-runtime.mjs": [
+    "8f41ef127083bf7c7e8d7ff0eed1ddbe8f5da53609df9508a21d96413a2e0778"
+  ],
+  "resources/service/src/memory-history.mjs": [
+    "3c82ffce748405cd63948f6f6e86698b3e169e60c39b35a55c5152c8c8cebcb9"
+  ],
+  "resources/service/src/memory-library-upgrade.mjs": [
+    "a1717a4ba434562ae96084b939e25fb48b0b71d724872ca6f8a05091ab09caac"
+  ],
+  "resources/service/src/memory-relations.mjs": [
+    "af08e113a3c395c51aedcf0a70b9618a9399287bd8c60cd25d887659ffcadd1f"
+  ],
+  "resources/service/src/model-labels.mjs": [
+    "2ab2cff77254cea14b221e1ff837bfffb2ab6a4b4861426f49b171cc10af7e8c"
+  ],
+  "resources/service/src/native-conversations.mjs": [
+    "c6fb72da6880ae6905b229b48fdc4ef9e29b4a301e631919aaef2c3b9eaf0138"
+  ],
+  "resources/service/src/natural-chat.mjs": [
+    "ec0aff6f6684cb4cd66dcb69de7eb1289e934a6b801bea52f6fead87f2c21792"
+  ],
+  "resources/service/src/personal-context.mjs": [
+    "7efb6de7eb6ab9d0e8deba01c6bf3d10192705c06e28e019b24f572812ca7c93"
+  ],
+  "resources/service/src/private-media.mjs": [
+    "ad09146177a08583def12036347acd3a9f9c91a5d81ad8a2e47514058a9c5890"
+  ],
+  "resources/service/src/private-sources.mjs": [
+    "d06aad3e33b80e1acd4c6fd5c3186c17231469a43d0aacbfce2aa47653ec6633"
+  ],
+  "resources/service/src/recall-policy.mjs": [
+    "0f6881c081aa1412abdd3a02085376b4598b11e82ab71e2348ff263e03ff8b67"
+  ],
+  "resources/service/src/reply-media.mjs": [
+    "b1e7918721c23c2b81e3f25b76bbad9d81e711832f70186a28cbb0a506fe764e"
+  ],
+  "resources/service/src/retrieval-privacy-upgrade.mjs": [
+    "95b8523a739b5405fd127c607377f43303ec226091f934ed76bcf627818ace4b"
+  ],
+  "resources/service/src/role-avatars.mjs": [
+    "415dafb05f0881234f0a3a435b540ac19bebcf2424a201e5196c6c5e32a0b017"
+  ],
+  "resources/service/src/role-memory-context.mjs": [
+    "e1149f5d0bec700299c7a065c0757eea09010074d93bd2918a7a992b75deed7d"
+  ],
+  "resources/service/src/runtime-info.mjs": [
+    "1f378dc73dad1395df4ffc899890b0591ad2a5785d5171aa625f2a382ba85645"
+  ],
+  "resources/service/src/task-lifecycle.mjs": [
+    "3d2089f52ec1ee4c100826ac9f6a5fac348c1b8b3323dc3e8280f18a2661414a"
+  ],
+  "resources/service/src/terminal-conversations.mjs": [
+    "38308b7332419e231ad06e01e6f43ac4401f3dfb2998bd64139a969afefe034c"
+  ],
+  "resources/service/src/video-reader.mjs": [
+    "353f1f62a7cf3870592b14eb22de61a1c9762620db8a019c30c7f5f786a08bdc"
+  ],
+  "resources/app/src/desktop/catalog.mjs": [
+    "01688ebfeeb2999f1b00802da02fc407d9cf79ec1ef6ab95f9c0ac99f6563279"
+  ],
+  "resources/app/src/desktop/preview-fixture.mjs": [
+    "2767166b8d9c30c1f31ebdf575f811a99644181e73f2f631bca633b801fbb399"
+  ],
+  "resources/service/src/desktop/account-controls.mjs": [
+    "df770505ccd65c68ef1b1bb36e0818d3185ade186c7af167de971a2eb961d384"
+  ],
+  "resources/service/src/desktop/assembly.mjs": [
+    "2c6ae0d0de4d54d101bdb22763529c4a90692e6ac8c055ae490b03a4847f5bf2"
+  ],
+  "resources/service/src/desktop/assistant-detection.mjs": [
+    "e4e2c9c459609bef4ba45de400f8d786536badf5fce2bde1998fb425ab20be7d"
+  ],
+  "resources/service/src/desktop/backend.mjs": [
+    "8a95d1fd9599bf5b5505cf7c570af00a1fa2dbbc0b162ed8bf78147ffc22e9da"
+  ],
+  "resources/service/src/desktop/bridge.mjs": [
+    "45164a8df7d3eebe918361c1695062d44f6dfe568882701d71dc357255f1e4d1",
+    "285fd2b843a57a3681d68eb4738e0a3c4ebfa8fe9bebfd54f07ee0fb68d0ecb0"
+  ],
+  "resources/service/src/desktop/catalog.mjs": [
+    "01688ebfeeb2999f1b00802da02fc407d9cf79ec1ef6ab95f9c0ac99f6563279"
+  ],
+  "resources/service/src/desktop/data-controls.mjs": [
+    "56deac1b7077a891256cb0a92950e2239f9f3a8add194463918d5a56044d59f6"
+  ],
+  "resources/service/src/desktop/group-view.mjs": [
+    "6eca6b8f7af1090ea0e89620385e45f9288296f6a4ea13c4ec09e6bea1dae419"
+  ],
+  "resources/service/src/desktop/media-cleanup.mjs": [
+    "80693396a17dda8c9968e500ac3ab9eeb795058ff163f4b91cca593edb4e8fd0"
+  ],
+  "resources/service/src/desktop/model-controls.mjs": [
+    "489dea9687bdaa6aa25d5dcfc85d39cab4850b2df9c6a417dbc46edbacbd30a7"
+  ],
+  "resources/service/src/desktop/native-controls.mjs": [
+    "273241d6ba5ab0af20cefec6270b831bce2486a992d1de9580778a4305052539"
+  ],
+  "resources/service/src/desktop/native-model-settings.mjs": [
+    "08fb1b0986a9f9fdb7b8c936ef7011ec396d22e69ca39e89c35159b1195a54f7"
+  ],
+  "resources/service/src/desktop/private-actions.mjs": [
+    "73ff4b88fc1ecbf9a12a19c4a5cb5ac75e9d0b1b9f7fffc745a13598a96b18b7"
+  ],
+  "resources/service/src/desktop/private-controls.mjs": [
+    "af95b5ff5cc313b75b0403094a7892f7662721d0a03b14afc78574fbdbe8e0e7"
+  ],
+  "resources/service/src/desktop/runtime-paths.mjs": [
+    "80bd2b90b45e63350a11d7b43a2e87f7486c16b2e5a544ded1f82f33943a1ca0"
+  ],
+  "resources/service/src/desktop/task-lifecycle-controls.mjs": [
+    "f65ec43be4730620d67ae79ce1ff8143c8dbe4e343541b27b1ab8b4b91050059"
+  ],
+  "resources/service/src/desktop/task-record-controls.mjs": [
+    "a5a77318f29cd7f86ae47c45d26e253f082b36e11ecf1a0dbdaeb59ee4a6f251"
+  ],
+  "resources/service/src/desktop/task-resume-controls.mjs": [
+    "942facfc00c399dfcaeb8d0ebf6cb8ff5acf6e47e6bdd3d1b58064c4bb0fcd76"
+  ],
+  "resources/service/src/memory-broker/client.mjs": [
+    "b90bae875ac742a072c80a3c8efa6c5fd05f6e801783d526d26f14180e0adf1e"
+  ],
+  "resources/service/src/memory-broker/library-controls.mjs": [
+    "aa495afc791161de703a250aeff399a64f8f4e1ad89e21a384becd86807ea8b6"
+  ],
+  "resources/service/src/memory-broker/locations.mjs": [
+    "3cc299fb5a04c49e2c0101e415424555613413778c6fdf7822e09dca89573a18"
+  ],
+  "resources/service/src/memory-broker/maintenance.mjs": [
+    "8cf57db9317cb731c42c52809784553bea77f4b8ecc3af9713f04b379afd146b"
+  ],
+  "resources/service/src/memory-broker/native-import.mjs": [
+    "067586bf430b3733e5dc0b4889a3c9e2b502e7db3e6b73fc72a7098deaf419e1"
+  ],
+  "resources/service/src/memory-broker/service.mjs": [
+    "7e720dab4b87920104f64df2c8568d322a5fed97b375d541a0a8472bd8c875f5"
+  ],
+  "resources/service/src/memory-broker/terminal-bridge.mjs": [
+    "a964681a0693f14af94aacaacf7b62ce990902fc35decd45d486380d03766e5c"
+  ],
+  "resources/app/src/desktop/ui/connector-status.mjs": [
+    "523b8897609677cc75c91e775ee881541fef14fefdaead41f1cb689a242f363e"
+  ],
+  "resources/service/src/desktop/ui/connector-status.mjs": [
+    "523b8897609677cc75c91e775ee881541fef14fefdaead41f1cb689a242f363e"
+  ],
+  "resources/service/src/desktop/ui/library-actions.mjs": [
+    "f07070976756a1e37fa7b714b45cbd58b65563332c6f0722674631c3b93fbbb6"
+  ]
+}

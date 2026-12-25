@@ -1,0 +1,247 @@
+/* Shared status, the header monitor and room summaries */
+.workState,.workCount,.workMeter,.workPerson,.workJumpName,.workJumpMeta,.workToggle,
+.watchHead,.watchFoot,.workResult,.workCap,.workExpansionHead,.workJob,.approvalReminder,
+.taskToolbar,.taskRowHead,.taskToolbarTitle,.hiveBoardHead .tabs button{
+ display:flex;align-items:center;gap:8px;min-width:0
+}
+.workState{display:inline-flex;flex:none;gap:5px;color:var(--dim);font-size:12px;line-height:1.55;white-space:nowrap;font-weight:600}
+.workState.done{color:var(--ok)}.workState.error{color:var(--warn)}
+.workState.working{color:var(--t)}.workState.waiting{color:var(--amber)}
+.workState .uiIcon{width:15px;height:15px}
+.workCount{font-size:12px;color:var(--dim);white-space:nowrap;gap:7px}
+.workMeter{gap:2px;flex:1;width:clamp(32px,4vw,74px);border-radius:4px;overflow:hidden}
+.workMeter .tick{flex:1;height:5px;background:var(--line)}
+.workMeter .tick.done{background:var(--t)}
+.workPerson .face{flex:none;width:37px;height:37px;font-size:15px}
+.personText{min-width:0;text-align:left}
+.personText b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.personText small{font-size:12px}
+.workToggle{font-size:13px;font-weight:600;color:var(--t);background:var(--fill);padding:6px 12px;border:1px solid transparent}
+.workToggle .uiIcon:last-child{width:14px}
+.workToggle small{font-size:12px;max-width:135px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding-left:9px;border-left:1px solid color-mix(in srgb,var(--dim) 30%,transparent)}
+.workToggle[aria-expanded=true] .uiIcon:last-child{transform:rotate(180deg)}
+.workToggle[data-tone=error]{background:var(--danger);color:var(--warn)}
+.workToggle[data-tone=idle]{background:var(--control);color:var(--dim)}
+.workPopover{
+ inset:calc(var(--top) - 4px) var(--pad) auto auto;margin:0;width:min(530px,95vw);max-height:calc(100dvh - var(--top) - 12px);
+ padding:15px 18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:15px;
+ font:400 14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;box-shadow:0 12px 48px #071f3433;overflow:auto;overscroll-behavior:contain
+}
+.workPopover:popover-open{display:flex;flex-direction:column;gap:11px}
+.watchHead,.watchFoot{justify-content:space-between;flex:none}
+.workPopover button{font-size:13px}
+.workPopover select{flex:none;font-size:13px}
+.watchContent{min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:3px}
+.watchContent>small{margin-top:10px}
+.watchError{color:var(--warn);padding:5px 0 12px}
+.watchMembers,.briefList,.relatedWork,.recentList{display:grid;grid-template-columns:minmax(0,1fr)}
+.watchMembers .workBrief{display:grid;grid-template-columns:minmax(112px,30%) minmax(0,1fr);gap:18px;align-items:center}
+button.workBrief,.context button.workBrief{background:none;border:0;border-bottom:1px solid var(--soft-line);border-radius:0;min-width:0;width:100%;text-align:left;padding:11px 3px}
+button.workBrief:hover:not(:disabled){background:var(--fill);border-radius:8px}
+.watchHead h3{flex:1}
+.watchHead .watchPin{padding:5px 8px;font-size:12.5px;color:var(--t);border-color:var(--line)}
+.briefJob{min-width:0;font-size:13px;overflow-wrap:anywhere}
+.briefJob>span,.workJumpName>b,.roleTile .workDuty b,.taskRow button.taskOpen{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere
+}
+.briefJob>.row,.workJumpMeta,.workJumpName,.workResult,.workExpansionHead,.workJob,.approvalReminder,
+.taskToolbar,.taskRowHead{justify-content:space-between}
+.briefJob>.row{margin-top:4px}
+button.workJump,.context button.workJump{
+ display:block;width:100%;background:var(--control);padding:11px 13px;border:1px solid transparent;text-align:left;font-size:14px
+}
+.workJumpName{align-items:start}.workJumpName .uiIcon{margin-top:3px;color:var(--dim)}
+.workJumpMeta{margin:7px 0 3px}
+.workSummary{min-width:0}
+.workSummary+.workSummary{margin-top:8px}
+.context .workSummary{margin:0;padding:0}
+.context .workSummary+.workSummary{margin-top:10px}
+.context .workJump{font-size:13px}
+.context .workBrief{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.context .workBrief .workPerson{justify-content:start}
+.context button.workBrief:hover:not(:disabled){background:var(--fill)}
+.context .workBrief .face{width:27px;height:27px;font-size:12px}
+.context .personText{display:flex;gap:7px;align-items:baseline;flex:1}
+.context .personText b{font-size:13px}
+.context .personText small{flex:none}
+.context .workMeter{width:35px}
+.context .briefJob,.context .workJump small{font-size:12px}
+.context .relatedWork{gap:0}
+/* Pinned mode gives the monitor its own column so controls remain reachable. */
+body.workDocked{grid-template-columns:clamp(168px,12.5vw,210px) minmax(0,1fr) clamp(282px,21vw,360px)}
+.workPopover.docked{
+ display:flex;flex-direction:column;gap:12px;padding:0 14px 15px;max-height:100dvh;width:auto;min-width:0;
+ border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none
+}
+.docked .watchHead{height:var(--top);border-bottom:1px solid var(--line)}
+.docked .watchHead h3{font-size:15px}
+.docked .watchHead .quiet{transform:rotate(90deg)}
+.docked .watchContent{flex:1;padding-right:0}
+.docked .watchMembers .workBrief{grid-template-columns:minmax(0,1fr);gap:7px;padding:12px 5px}
+.docked .workPerson .face{width:32px;height:32px}
+.docked .personText{display:flex;align-items:baseline;gap:9px}
+.docked .personText small{flex:none}
+.docked .workMeter{width:67px}
+.docked .watchFoot{border-top:1px solid var(--line);padding-top:12px}
+.docked .watchFoot button{font-size:13px}
+.workDocked .split.taskSplit:not(.isWideBoard){grid-template-columns:clamp(256px,18vw,335px) minmax(0,1fr);gap:12px}
+.workDocked .pluginBrowser{grid-template-columns:clamp(246px,19vw,325px) minmax(0,1fr)}
+.workDocked .lounge>.lounge:not(.hideContext){grid-template-columns:clamp(195px,14vw,258px) minmax(0,1fr) clamp(228px,16vw,275px)}
+.workDocked .lounge .chatHead .contextSwitch span{display:none}
+@media(max-width:1580px){
+ .workDocked .lounge .chatHead{gap:6px;padding:10px 12px}
+ .workDocked .lounge .chatHead>.face{display:none}
+ .workDocked .lounge .headActions{gap:5px}
+ .workDocked .lounge .context{padding:8px}
+ .workDocked .lounge .searchBar{padding:12px 8px}
+ .workDocked .lounge .roomList{padding-inline:6px}
+ .workDocked .pluginItem{gap:7px;padding-inline:7px}
+ .workDocked .pluginItem .workState .uiIcon{display:none}
+ .workDocked .pluginItem .pluginGlyph{width:30px;height:32px}
+ .workDocked .pluginPane{padding:14px}
+ .workDocked .profileGrid{grid-template-columns:minmax(245px,31%) minmax(0,1fr)}
+ .workDocked>aside footer .uiIcon{display:none}
+}
+/* Task list, workspace and step rail */
+.taskToolbarTitle{gap:14px;align-items:baseline;flex-wrap:wrap}
+.taskToolbarTitle h1{font-size:23px}
+.taskToolbarTitle small{font-size:13px}
+.createTaskPanel textarea{min-height:86px}
+.split.taskSplit{grid-template-columns:clamp(278px,22vw,355px) minmax(0,1fr);align-items:start}
+.split.taskSplit.isWideBoard{grid-template-columns:minmax(0,1fr)}
+.taskLeftCol{position:sticky;top:calc(var(--top) + var(--gutter));max-height:calc(100dvh - var(--top) - 2 * var(--gutter));gap:10px}
+.taskLeftCol>.taskList{overflow:auto;overscroll-behavior:contain;gap:9px;padding:1px}
+.taskTabs .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--panel);width:100%;padding:4px;border:1px solid var(--line);gap:2px}
+.taskTabs .tabs button{font-size:12.5px;padding:4px;white-space:nowrap}
+.taskTabs .tabs button.active{color:var(--t);background:var(--fill);box-shadow:none;border-color:transparent}
+.taskRow{border-radius:12px;padding:12px 13px;flex:none}
+.taskRow.chosen{border-color:var(--t);background:var(--panel);box-shadow:inset 3px 0 var(--t);color:var(--ink)}
+.taskRowHead{align-items:start}
+.taskRow button.taskOpen{font-weight:650;background:none;border:0;text-align:left;font-size:14px;line-height:1.5;padding:0;border-radius:0}
+.taskRowHead>.workState{margin-top:2px}
+.taskRow .taskMetaRow{display:grid;grid-template-columns:24px minmax(0,1fr) auto 26px;gap:6px;font-size:12px}
+.taskRow .taskMetaRow>b{font-weight:500;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.taskRow .taskMetaRow .face{width:24px;height:24px;font-size:11px}
+.taskMetaRow .badge{padding:2px 6px}
+.taskMetaRow .taskLocation{grid-column:1/-1;display:flex;align-items:center;min-width:0;gap:6px;color:var(--dim)}
+.taskLocation .uiIcon{width:14px;height:14px}
+.taskLocation span{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.taskRow .taskLocation small{margin-right:0}
+.taskRow .taskMetaRow .moreTrigger{grid-row:1;grid-column:4;border:0;padding:2px 5px 5px;background:transparent}
+.taskRow .taskMetaRow .moreTrigger:hover{background:var(--fill)}
+.taskDetail{container:task / inline-size;min-width:0;gap:15px;padding:18px;min-height:0}
+.taskDetail.isHive{padding:0;border:0;background:none}
+.taskDetail.isHive>.bottom{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:12px}
+.hiveHeadline{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.workHero{padding:15px 20px;display:flex;align-items:start;justify-content:space-between;gap:12px;border:none;border-radius:0}
+.workHeroText{min-width:0;max-width:77%}
+.workCap{gap:7px;color:var(--t);font-size:13px}
+.workCap .workState{padding:2px 9px;background:var(--panel);border-radius:7px;margin-left:4px}
+.workHero h2{line-height:1.4;margin:5px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(18px,2.45cqi,25px)}
+.workHero h2.workGoalShort{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.workHero:has(.workGoalToggle) .bridgeLandscape{opacity:.22;max-height:178px;mask-image:linear-gradient(90deg,transparent,#000 84%)}
+.workHero:has(.workGoalToggle[aria-expanded=true]) .bridgeLandscape{visibility:hidden}
+.workHero .workGoalToggle{padding:2px 3px 6px;color:var(--t);font-size:13px}
+.workDocked .roomTasks .matchesDock .briefList{display:none}
+.workFilter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.workFilter select{max-width:min(100%,320px);width:auto;font-size:13px;background-color:var(--control)}
+.workFilter .filterResetBtn{background:none;border:0}
+.taskOrigin{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.taskOrigin small{display:inline;color:var(--t)}
+.taskOrigin .quiet{font-size:12px}
+.workHero .row{font-size:13px;gap:8px}
+.workHero .row>span+span{border-left:1px solid var(--line);padding-left:10px;color:var(--dim)}
+.workHero .wideBoardBtn{flex:none;border-color:var(--line);color:var(--ink);background:var(--panel);font-size:12px;padding:6px 10px}
+.hiveHeadline .phaseFlow{background:var(--panel);border:0;padding:12px 10px}
+.hiveHeadline .flowStep{font-size:12.5px;gap:6px}
+.flowStep.isActive .flowDot{background:var(--t);color:var(--on)}
+.flowStep.isDone .flowDot{background:var(--ok-bg)}
+.flowStep.isDone:not(:last-child):after{background:var(--ok-border)}
+.hiveProgressBlock{padding:0 2px}
+progress{height:6px}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--t)}
+.hiveViews{display:grid;gap:13px;grid-template-columns:minmax(0,1fr);padding:15px 17px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel)}
+.hiveBoardHead .tabs button{gap:6px;padding:6px 10px;font-size:13px}
+.hiveBoardHead .tabs button .uiIcon{width:15px;height:15px}
+.hiveViews .filterResetBtn{justify-self:start}
+/* Each link has the same number of rows as the execution lane. */
+.workMap{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(26px,4.4cqi,65px) minmax(0,1.24fr) clamp(26px,4.4cqi,65px) minmax(0,1fr);
+ padding:13px 2cqi;border-radius:12px;border:1px solid var(--soft-line);
+ background:radial-gradient(circle at center,color-mix(in srgb,var(--dim) 21%,transparent) .8px,transparent 1px) 0 0/15px 15px,var(--bg)
+}
+.workLanes{display:grid;min-width:0;grid-auto-rows:1fr}
+.roleTile{display:flex;flex-direction:column;position:relative;align-self:center;justify-content:center;gap:9px;margin-block:6px;
+ width:100%;padding:13px;min-width:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--raised)}
+.roleTile .workPerson,.roleTile .workDuty,.roleTile .workResult{width:100%}
+.roleTile .workPerson{padding-right:12px}
+.roleTile .workDuty{font-size:13.5px;color:var(--ink)}
+.roleTile .workDuty small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:2px}
+.roleTile.working{border-color:color-mix(in srgb,var(--t) 72%,var(--line))}
+.roleTile.error{border-color:color-mix(in srgb,var(--warn) 60%,var(--line))}
+.roleTile[aria-expanded=true]{border-color:var(--t);box-shadow:0 0 0 2px var(--fill)}
+.roleTile .workResult{flex-wrap:wrap;gap:5px}
+.workChevron{position:absolute;inset:14px 9px auto auto;color:var(--dim)}
+.workFork{position:relative;display:grid;grid-template-rows:repeat(var(--members,1),1fr);color:color-mix(in srgb,var(--dim) 53%,var(--line));--dash:dashed}
+.workFork.connected{color:var(--t);--dash:solid}
+.workFork.toReview{transform:scaleX(-1)}
+.workFork:before,.workFork .branch:before{content:'';position:absolute;inset:50% 50% auto 0;border-top:1.5px var(--dash) currentColor}
+.workFork .branch{position:relative}
+.workFork .branch:before{inset:50% 0 auto 50%}
+.workFork .branch:after{content:'';position:absolute;inset:0 auto 0 50%;border-left:1.5px var(--dash) currentColor}
+.workFork .branch:first-child:after{top:50%}
+.workFork .branch:last-child:after{bottom:50%}
+.workFork .joint{position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;inset:calc(50% - 2.5px) auto auto calc(50% - 2.2px)}
+.workRoster{display:grid;gap:9px}
+.workRoster .roleTile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(100px,1.1fr);gap:15px;align-items:center;margin:0;padding-right:34px}
+.workRoster .workChevron{top:calc(50% - 12px)}
+.workRoster .workPerson{padding:0}
+.workExpanded{display:grid;gap:11px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--control)}
+.workExpansionHead,.workJob,.approvalReminder{flex-wrap:wrap}
+.workExpansionHead button,.approvalReminder button{font-size:13px}
+.workExpansionHead .workState{margin-right:auto}
+.workJob{padding:11px 0 0;border-top:1px solid var(--line)}
+.workLineText{flex:1;min-width:150px}
+.workJobError{flex-basis:100%;color:var(--warn);white-space:pre-wrap}
+.workText{padding:14px;white-space:pre-wrap;max-height:330px;overflow:auto;border-radius:10px;background:var(--panel)}
+.hiveEvent{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.6;color:var(--dim)}
+.hiveEvent .uiIcon{color:var(--t)}
+.hiveEvent span{flex:1}
+.hiveEvent small{white-space:nowrap}
+.hiveEvent button{font-size:13px;color:var(--t);flex:none}
+.hiveEvents{max-height:400px;overflow:auto}
+.hiveEvents .hiveEvent{padding:9px 0;border-bottom:1px solid var(--soft-line)}
+.approvalReminder{padding:11px 13px;background:var(--amber-bg);border-radius:11px;font-size:13px}
+.approvalReminder p{color:var(--amber)}
+@container task (max-width:740px){
+ .hiveViews{padding:12px}
+ .hiveBoardHead .tabs button{padding:5px 8px}
+ .workHero{padding:14px}
+ .workMap{padding:7px 10px}
+ .roleTile{padding:11px}
+ .workPerson .face{width:32px;height:32px;font-size:13px}
+ .workMeter{width:32px}
+ .hiveProgressMeta{gap:4px}
+ .workHeroText{max-width:100%}
+}
+@container task (max-width:610px){
+ .workMap{grid-template-columns:minmax(0,1fr);padding:10px 13px}
+ .workMap .roleTile,.workRoster .roleTile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:12px;row-gap:2px;padding:11px 29px 11px 12px}
+ .workDuty{grid-column:2;grid-row:1/3;align-self:center}
+ .roleTile .workPerson{padding:0}
+ .roleTile .workResult{justify-content:start;gap:10px}
+ .workFork{height:12px}
+ .workFork .branch{display:none}
+ .workFork:before{inset:-6px auto -6px 50%;border:0;border-left:2px var(--dash) currentColor}
+ .workLanes{grid-auto-rows:auto}
+ .hiveBoardHead .tabs{flex:1 1 100%}
+ .hiveBoardHead .tabs button{flex:1;justify-content:center;white-space:nowrap}
+ .hiveEvent{flex-wrap:wrap;gap:6px}
+ .hiveEvent span{min-width:120px}
+}
+@media(max-width:1150px){
+ .split.taskSplit:not(.isWideBoard){grid-template-columns:251px minmax(0,1fr);gap:12px}
+ .taskRow{padding:11px}
+ .taskToolbarTitle small{display:none}
+}

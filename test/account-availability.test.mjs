@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { AccountAvailability } from '../src/account-availability.mjs';
+import { AccountIssueError, accountIssueFrom, providerAccountError, accountNoticeText } from '../src/account-issue.mjs';
+import { DataService } from '../src/data-service.mjs';
+
+test('native account errors retain only fixed safe metadata and distinguish throttling from empty balance', () => {
+  const raw = { code: -32603, data: { status: 402, message: 'private Bearer synthetic-credential https://private.example' } };
+  const error = providerAccountError('dsh', raw);
+  assert.equal(accountIssueFrom(error).kind, 'balance-insufficient');
+  assert.doesNotMatch(JSON.stringify(accountIssueFrom(error)) + error.message + accountNoticeText(error.issue), /private|Bearer|synthetic-credential/);
+  assert.equal(providerAccountError('dsh', { code: 'HTTP_429' }).issue.kind, 'rate-limited');
+  assert.equal(providerAccountError('codex', { codexErrorInfo: 'UsageLimitExceeded' }).issue.kind, 'quota-exhausted');
+  assert.equal(providerAccountError('dsh', { code: 'insufficient_balance' }).issue.kind, 'balance-insufficient');
+  assert.equal(providerAccountError('dsh', { code: 'ACCOUNT_QUOTA' }).issue.kind, 'quota-exhausted');
+  assert.equal(providerAccountError('dsh', { code: 'ACCOUNT_TOKEN_INVALID' }).issue.kind, 'auth-required');
+  assert.equal(providerAccountError('dsh', { code: 'ACCOUNT_SIGN_IN_REQUIRED' }).issue.kind, 'auth-required');
+  assert.equal(providerAccountError('dsh', { code: 'RATE_LIMIT' }).issue.kind, 'rate-limited');
+  assert.equal(providerAccountError('codex', { status: 401 }).issue.kind, 'auth-required');
+  assert.equal(providerAccountError('dsh', { status: 500, message: 'ordinary service failure' }), null);
+  assert.equal(accountIssueFrom(new Error('insufficient balance')), null);
+  assert.equal(providerAccountError('dsh', { content: 'insufficient balance' }), null);
+});
+
+test('shared account pauses persist across restarts, notify once and require exact human recovery', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'qq-account-state-'));
+  const config = { root, ownerId: '10001', mainGroupId: '30001' };
+  let data = new DataService(config);
+  t.after(() => { data.close(); assert.equal(path.dirname(root), path.resolve(os.tmpdir())); fs.rmSync(root, { recursive: true, force: true }); });
+  const accounts = new AccountAvailability({ data });
+  const error = new AccountIssueError({ role: 'codex', kind: 'quota-exhausted', resetAt: new Date(Date.now() + 60000).toISOString() });
+  const issue = accounts.block(error, { taskId: 'current-task', phase: 'execute' });
+  assert.equal(accounts.claimNotice('codex', issue.id), true);
+  assert.equal(accounts.block(error).id, issue.id);
+  assert.equal(accounts.claimNotice('codex', issue.id), false);
+  data.close(); data = new DataService(config);
+  const restored = new AccountAvailability({ data });
+  assert.throws(() => restored.assert('codex'), AccountIssueError);
+  assert.doesNotThrow(() => restored.assert('dsh'));
+  assert.equal(restored.claimNotice('codex', issue.id), false);
+  assert.equal(restored.get('codex').taskId, 'current-task');
+  assert.throws(() => restored.clear('codex', issue.id, { acknowledged: true }), /需要核实/);
+  assert.throws(() => restored.clear('codex', 'stale', { verifiedQuota: true }), /已变化/);
+  restored.clear('codex', issue.id, { verifiedQuota: true });
+  const next = restored.block(error);
+  assert.notEqual(next.id, issue.id);
+  assert.equal(restored.claimNotice('codex', next.id), true);
+});

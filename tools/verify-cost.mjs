@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtempSync,copyFileSync,cpSync,existsSync,readFileSync,writeFileSync,appendFileSync,mkdirSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {setTimeout as wait} from 'node:timers/promises';
+import {desktopRuntime} from '../src/desktop/runtime.mjs';
+import {startupEnvironment} from '../src/startup-environment.mjs';
+import {protectPrivatePathSync} from '../src/private-files.mjs';
+const require=createRequire(import.meta.url),dir=fileURLToPath(new URL('../',import.meta.url));
+const base=path.resolve(dir,'../.qiyu-restore-check/host20/local');
+mkdirSync(base,{recursive:true});protectPrivatePathSync(base);
+const parent=mkdtempSync(path.join(base,'cost-'));
+const runtime=desktopRuntime(path.dirname(require.resolve('electron/package.json')));
+assert.equal(runtime.version,'45.1.0');
+const rows=[];
+console.log(path.basename(parent));
+for(const current of [false,true,true,false,false,true]){
+ const root=mkdtempSync(path.join(parent,current?'after-':'before-'));
+ const source=current?dir:path.resolve(base,'../baseline/聊天工具');
+ cpSync(path.join(source,'src'),path.join(root,'src'),{recursive:true});
+ cpSync(path.join(dir,'node_modules/ws'),path.join(root,'node_modules/ws'),{recursive:true});
+ mkdirSync(path.join(root,'tools'));
+ writeFileSync(path.join(root,'test.only'),'1');
+ // The historical worker has no lock file. Expose its ID only on the copy.
+ if(!current)appendFileSync(path.join(root,'src/desktop/main.mjs'),'\nexport const sampleChild=()=>controller.child.pid;\n');
+ const entry=path.join(root,'tools/cost-session.mjs');
+ copyFileSync(path.join(dir,'tools/cost-session.mjs'),entry);
+ const tmp=path.join(root,'temp');mkdirSync(tmp);
+ const env=Object.fromEntries(Object.entries(startupEnvironment(process.env)).filter(([k])=>/^(systemroot|windir|path|pathext|comspec|programfiles.*|programdata|userprofile|localappdata|appdata|lang|username|homedrive|homepath)$/i.test(k)));
+ Object.assign(env,{QQ_TERMINAL_NO_PREWARM:'1',TMP:tmp,TEMP:tmp,USERPROFILE:tmp,HOME:tmp,QIYU_BENCH_START:String(Date.now())});
+ const child=spawn(runtime.executable,['--disable-gpu',entry],{cwd:root,env,windowsHide:true,stdio:'ignore'});
+ const exit=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',resolve)});
+ const data=JSON.parse(readFileSync(path.join(root,'cost.json')));
+ console.log(current?'after':'before',exit,data.completed,data.firstStateMs,data.serviceMiB,data.sumMiB,data.idleCorePercent,data.error||'',data.location||'');
+ assert(exit===0&&data.completed);
+ rows.push({current,...data});
+ writeFileSync(path.join(parent,'samples.json'),JSON.stringify(rows,null,2));
+ await wait(850);
+}
+writeFileSync(path.join(base,'latest-cost.txt'),path.basename(parent));
